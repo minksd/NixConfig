@@ -14,6 +14,9 @@
         i2pd
         cheapino
         probe-rs
+
+        #Test new systemd implementation
+        systemd-kernel-dependant
       ];
     nixpkgs.hostPlatform = { system = "x86_64-linux"; };
     system.stateVersion = "24.04";
