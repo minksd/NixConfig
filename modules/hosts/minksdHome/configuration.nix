@@ -4,7 +4,7 @@
   ...
 }:
 {
-  flake.modules.nixos.minksdHome = {
+  flake.modules.nixos.minksdHome = {pkgs, ...}: {
     imports =
       with inputs.self.modules.nixos;
       [
@@ -18,6 +18,9 @@
         #Test new systemd implementation
         systemd-kernel-dependant
       ];
+    environment.systemPackages = with pkgs; [
+      heroic-launcher
+    ];
     nixpkgs.hostPlatform = { system = "x86_64-linux"; };
     system.stateVersion = "24.04";
     networking.hostName = "minksdHome";
