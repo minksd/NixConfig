@@ -2,13 +2,10 @@
   inputs,
   ...
 }: {
-  flake-file.inputs = {
-    ghostty.url = "github:ghostty-org/ghostty/4eb3088316b7a95af7a505aeb9a39dc8b93fcb8d";
-  };
-  flake.modules.homeManager.ghostty = {lib, config, ...}: {
+  flake.modules.homeManager.ghostty = {pkgs, lib, config, ...}: {
     programs.ghostty = {
       enable = true;
-      package = lib.warn "Using a patched ghostty, check if release with this patch is out. https://github.com/ghostty-org/ghostty/issues/14398" inputs.ghostty.packages.${config.nixpkgs.system}.ghostty;
+      package = pkgs.ghostty;
       enableZshIntegration = true;
       systemd.enable = true;
       settings = {
