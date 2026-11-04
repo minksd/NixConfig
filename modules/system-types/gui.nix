@@ -25,21 +25,12 @@
         };
       };
     };
-
-    fonts.packages = builtins.attrValues {
-      inherit (pkgs)
-        cascadia-code
-        ipaexfont
-      ;
-      inherit (pkgs.nerd-fonts)
-        "m+"
-      ;
-    };
   };
   flake.modules.homeManager.gui-system = {
     imports = with inputs.self.modules.homeManager; [
       base-system
       programs-gui
+      fonts
     ];
   };
 }
