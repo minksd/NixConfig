@@ -23,11 +23,15 @@
       };
     };
   };
-  flake.modules.homeManager.programs-gui = {
+  flake.modules.homeManager.programs-gui = {pkgs, ...}: {
     imports = with inputs.self.modules.homeManager; [
       discord
       firefox
       ghostty
     ];
+    home.packages = with pkgs; [
+      heroic
+    ];
+
   };
 }
