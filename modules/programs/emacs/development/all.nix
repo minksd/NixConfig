@@ -8,6 +8,7 @@
       emacs-development-java-mode
       emacs-development-csharp-mode
       emacs-development-rust-mode
+      emacs-development-c-mode
     ];
   };
 }
