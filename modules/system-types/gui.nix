@@ -26,11 +26,15 @@
       };
     };
   };
-  flake.modules.homeManager.gui-system = {
+  flake.modules.homeManager.gui-system = {pkgs, ...}: {
     imports = with inputs.self.modules.homeManager; [
       base-system
       programs-gui
       fonts
+    ];
+
+    home.packages = with pkgs; [
+      bitwarden-desktop
     ];
   };
 }
