@@ -8,6 +8,7 @@
       base-system
       programs-gui
       desktop-plasma
+      flatpak
     ];
     xdg = {
       portal = {
