@@ -8,24 +8,26 @@
         {
           services.i2pd = {
             enable = true;
-            settings = {
-              address6 = "::1";
+            settings = let
+              address = "127.0.0.1";
+            in {
+              address6 = address;
               ipv6 = true;
               http = {
                 enabled = true;
-                address = "::1";
+                address = address;
                 strictheaders = false;
               };
               socksproxy= {
                 enabled = true;
-                address = "::1";
+                address = address;
               };
               httpproxy = {
                 enabled = true;
-                address = "::1";
+                address = address;
               };
-              i2cp.enabled = true;
-              i2pcontrol.enabled = true;
+              i2cp.enabled = false;
+              i2pcontrol.enabled = false;
             };
           };
           networking.firewall = {

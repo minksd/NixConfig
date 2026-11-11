@@ -35,11 +35,11 @@
             isDefault = false;
             settings = {
               "network.proxy.type" = 1;
-              "network.proxy.http" = "[fc00::2]";
+              "network.proxy.http" = "127.0.0.1";
               "network.proxy.http_port" = 4444;
-              "network.proxy.ssl" = "[fc00::2]";
+              "network.proxy.ssl" = "127.0.0.1";
               "network.proxy.ssl_port" = 4444;
-              "network.proxy.no_proxies_on" = "[::1], localhost";
+              "network.proxy.no_proxies_on" = "127.0.0.1, localhost";
               "media.peerconnection.ice.proxy_only" = true;
               "keyword.enabled" = false;
             }
