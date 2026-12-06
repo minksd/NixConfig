@@ -9,6 +9,7 @@
       programs-gui
       desktop-plasma
       flatpak
+      ime
     ];
     xdg = {
       portal = {
