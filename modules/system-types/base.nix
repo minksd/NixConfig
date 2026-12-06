@@ -28,6 +28,8 @@
         programs-base
         security-base
         #inputs.nixpkgs.nixosModules.readOnlyPkgs
+
+        home-manager
       ];
     nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system
       (
