@@ -3,8 +3,32 @@
   ...
 }: {
   flake.modules.nixos.desktop-plasma = {pkgs, lib, config, ...}: {
+    environment.plasma6.excludePackages = with pkgs.kdePackages; [
+      aurorae
+      plasma-browser-integration
+      elisa
+      gwenview
+      kate
+      ktexteditor
+      khelpcenter
+      krdp
+      akonadi
+      akonadi-import-wizard
+      akonadiconsole
+      akregator
+      kaddressbook
+      kdepim-runtime
+      kmail
+      kmail-account-wizard
+      kontact
+      korganizer
+      merkuro
+      zanshin
+    ];
     services = {
-      desktopManager.plasma6.enable = true;
+      desktopManager.plasma6 = {
+        enable = true;
+      };
       displayManager.sddm = {
         enable = true;
         wayland.enable = true;
