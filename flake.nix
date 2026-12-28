@@ -34,6 +34,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-fix-607411.url = "github:Kiskae/nixpkgs/nvidia/580.196.11";
     nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     oisd = {
       url = "github:cbuijs/oisd";
