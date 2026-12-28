@@ -8,7 +8,7 @@
     imports =
       with inputs.self.modules.nixos;
       [
-        minksd
+        minksd-erudite
         gui-system
 
         #Test new systemd implementation

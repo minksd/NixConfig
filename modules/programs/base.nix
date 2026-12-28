@@ -26,7 +26,6 @@
   };
   flake.modules.homeManager.programs-base = {
     imports = with inputs.self.modules.homeManager; [
-      emacs
       zsh
     ];
   };

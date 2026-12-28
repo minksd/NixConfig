@@ -8,7 +8,7 @@
     imports =
       with inputs.self.modules.nixos;
       [
-        minksd
+        minksd-minksdHome
         gui-system
 
         i2pd
@@ -27,7 +27,7 @@
       max-jobs = 3;
     };
   };
-  flake.modules.homeManager.minksd = let
+  flake.modules.homeManager.minksdHome = let
     stateVersion = "24.05";
   in {
     home = {inherit stateVersion;};

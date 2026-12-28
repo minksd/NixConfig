@@ -2,20 +2,35 @@
   inputs,
   withSystem,
   ...
-}: {
-  flake.modules.homeManager.minksd = {
-    imports = with inputs.self.modules.homeManager; [
-      gui-system
-      emacs-development-all
-    ];
-  };
-  flake.homeConfigurations.minksd = inputs.home-manager.lib.homeManagerConfiguration {
+}:
+{
+  flake.homeConfigurations."minksd@minksdHome" = inputs.home-manager.lib.homeManagerConfiguration {
     modules = with inputs.self.modules.homeManager; [
-      minksd
+      minksd-minksdHome
     ];
     pkgs = withSystem "x86_64-linux" ({pkgs, ...}: 
       pkgs
     );
+
   };
 
+  flake.modules.nixos.minksd-minksdHome = {
+    imports = with inputs.self.modules.nixos; [
+      minksd
+    ];
+    home-manager.users.minksd = {
+      imports = with inputs.self.modules.homeManager; [
+        minksd-minksdHome
+      ];
+    };
+  };
+
+  flake.modules.homeManager.minksd-minksdHome = {
+    imports = with inputs.self.modules.homeManager; [
+      minksd
+      minksdHome
+      gui-system
+      emacs-development-all
+    ];
+  };
 }
