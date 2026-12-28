@@ -24,6 +24,10 @@
     };
   };
   flake.modules.homeManager.erudite = let
+    imports = with inputs.self.modules.homeManager; [
+      erudite
+      gui-system
+    ];
     stateVersion = "24.05";
   in {
     home = {inherit stateVersion;};

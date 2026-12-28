@@ -27,9 +27,12 @@
       max-jobs = 3;
     };
   };
-  flake.modules.homeManager.minksd = let
+  flake.modules.homeManager.minksdHome = let
     stateVersion = "24.05";
   in {
+    imports = with inputs.self.modules.homeManager; [
+      minksd
+    ];
     home = {inherit stateVersion;};
   };
 }
