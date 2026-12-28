@@ -30,6 +30,7 @@
         #inputs.nixpkgs.nixosModules.readOnlyPkgs
 
         home-manager
+
       ];
     nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system
       (

@@ -10,7 +10,6 @@
       age
     ];
     users.users.minksd = {
-
       # Create a home directory for human user
       isNormalUser = true;
 
@@ -22,12 +21,8 @@
       ];
     };
     nix.settings.trusted-users = [ "minksd" ];
-    home-manager.users.minksd = {
-      imports = [
-        inputs.self.modules.homeManager.minksd
-      ];
-    };
   };
+  
   flake.modules.homeManager.minksd = {
     imports = with inputs.self.modules.homeManager; [
     ];
