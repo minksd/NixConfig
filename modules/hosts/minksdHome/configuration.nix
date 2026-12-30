@@ -8,7 +8,8 @@
     imports =
       with inputs.self.modules.nixos;
       [
-        minksd-minksdHome
+        minksdHome-minksd
+        minksdHome-ddns
         gui-system
 
         i2pd

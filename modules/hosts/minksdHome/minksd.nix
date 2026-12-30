@@ -14,18 +14,18 @@
 
   };
 
-  flake.modules.nixos.minksd-minksdHome = {
+  flake.modules.nixos.minksdHome-minksd = {
     imports = with inputs.self.modules.nixos; [
       minksd
     ];
     home-manager.users.minksd = {
       imports = with inputs.self.modules.homeManager; [
-        minksd-minksdHome
+        minksdHome-minksd
       ];
     };
   };
 
-  flake.modules.homeManager.minksd-minksdHome = {
+  flake.modules.homeManager.minksdHome-minksd = {
     imports = with inputs.self.modules.homeManager; [
       minksd
       minksdHome

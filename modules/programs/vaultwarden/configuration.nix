@@ -3,6 +3,7 @@
     services = {
       nginx = {
         enable = true;
+        logError = "stderr debug";
       };
       vaultwarden = {
         enable = true;
