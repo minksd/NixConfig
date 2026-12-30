@@ -20,6 +20,7 @@
       inherit (pkgs)
         git
         gh
+        git-credential-manager
         git-credential-oauth
         ;
     };
@@ -27,14 +28,16 @@
       enable = true;
       config = [
         {
-          credential = {
-            helper = "cache --timeout 21600";
-          };
+          credential.helper = "cache --timeout 21600";
         }
         {
           credential = {
-            helper = "oauth";
+            helper = "manager";
+            credentialStore = "cache";
           };
+        }
+        {
+          credential.helper = "oauth";
         }
         {
           push = {
