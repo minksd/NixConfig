@@ -1,10 +1,13 @@
 {
+  inputs,
+  ...
+}:
+{
   flake.modules.nixos.vaultwarden = {
+    imports = with inputs.self.modules.nixos; [
+      nginx
+    ];
     services = {
-      nginx = {
-        enable = true;
-        logError = "stderr debug";
-      };
       vaultwarden = {
         enable = true;
         configureNginx = true;
